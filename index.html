@@ -333,6 +333,26 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
   .reveal{opacity:1;transform:none;transition:none}
   .marquee-track,.hero::before{animation:none}
 }
+/* horni lista – zalozni Instagram (docasne) */
+:root{--bar:46px}
+html{scroll-padding-top:calc(90px + var(--bar))}
+.ig-bar{display:flex;align-items:center;justify-content:center;gap:14px;height:var(--bar);padding:0 20px;color:#fff;text-decoration:none;font-size:14px;line-height:1.35;background:linear-gradient(90deg,#5b21b6 0%,#7c3aed 45%,#c02283 100%)}
+.ig-bar .short{display:none}
+.ig-bar svg{width:19px;height:19px;flex:none}
+.ig-bar b{font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.ig-bar .go{flex:none;padding:6px 14px;border-radius:999px;background:#fff;color:#4c1d95;font-weight:600;font-size:13px;transition:transform .3s var(--ease)}
+.ig-bar:hover .go{transform:translateX(3px)}
+.ig-bar:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.hero{padding-top:calc(150px + var(--bar))}
+@media (max-width:760px){
+  :root{--bar:60px}
+  .ig-bar{gap:12px;padding:0 16px;font-size:13px;justify-content:center}
+  .ig-bar .go{display:none}
+  .ig-bar .long{display:none}
+  .ig-bar .short{display:inline}
+  .hero{padding-top:calc(130px + var(--bar))}
+}
+@media (prefers-reduced-motion:reduce){.ig-bar .go{transition:none}}
 </style>
 </head>
 <body>
@@ -342,6 +362,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 5v2M14 11v2M14 17v2"/></g></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></g></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
@@ -352,6 +373,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 </svg>
 
 <header class="header" id="header">
+  <a class="ig-bar" href="https://www.instagram.com/vibeparties.cz/" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-ig"/></svg>
+    <span>Všechny naše instagramové účty byly napadeny<span class="long"> a situaci aktivně řešíme</span>. <span class="long">Aktuální info najdeš na záložním účtu</span><span class="short">Aktuální info:</span> <b>@vibeparties.cz</b></span>
+    <span class="go">Sledovat</span>
+  </a>
   <div class="wrap">
     <a href="#top" class="logo" aria-label="VIBE – úvod">
       <video id="logoVid" autoplay muted loop playsinline preload="auto" poster="img/vibe-logo.png" aria-label="Logo VIBE">
